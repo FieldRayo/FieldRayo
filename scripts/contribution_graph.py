@@ -29,9 +29,11 @@ query ($login: String!) {
 CELL = 11
 GAP = 3
 STEP = CELL + GAP
-LEFT = 30
-TOP = 40
-LEGEND_HEIGHT = 30
+PAD = 16
+BOX_TOP = 30
+LEFT = PAD + 30
+TOP = BOX_TOP + PAD + 18
+LEGEND_GAP = 12
 MIN_LABEL_WEEKS = 3
 
 LEVELS = ("NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE")
@@ -40,12 +42,14 @@ THEMES = {
         "title": "#1f2328",
         "text": "#59636e",
         "border": "#1f23280d",
+        "frame": "#d1d9e0",
         "cells": ("#eff2f5", "#aceebb", "#4ac26b", "#2da44e", "#116329"),
     },
     "dark": {
         "title": "#f0f6fc",
         "text": "#9198a1",
         "border": "#ffffff0d",
+        "frame": "#3d444d",
         "cells": ("#151b23", "#033a16", "#196c2e", "#2ea043", "#56d364"),
     },
 }
@@ -104,22 +108,26 @@ def render(calendar: dict, theme: dict) -> str:
     weeks = calendar["weeks"]
     grid_width = len(weeks) * STEP - GAP
     grid_height = 7 * STEP - GAP
-    width = LEFT + grid_width
-    height = TOP + grid_height + LEGEND_HEIGHT
+    width = LEFT + grid_width + PAD
+    legend_y = TOP + grid_height + LEGEND_GAP
+    box_height = legend_y + CELL + PAD - BOX_TOP
+    height = BOX_TOP + box_height + 1
     text = f'fill="{theme["text"]}" font-size="10"'
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}" font-family="{FONT}">',
-        f'<text x="0" y="14" fill="{theme["title"]}" font-size="14" font-weight="600">'
+        f'<text x="0" y="17" fill="{theme["title"]}" font-size="16">'
         f'{plural(calendar["totalContributions"])} in the last year</text>',
+        f'<rect x="0.5" y="{BOX_TOP + 0.5}" width="{width - 1}" height="{box_height}" rx="6" '
+        f'fill="none" stroke="{theme["frame"]}"/>',
     ]
     parts += [
         f'<text x="{LEFT + index * STEP}" y="{TOP - 7}" {text}>{name}</text>'
         for index, name in month_labels(weeks)
     ]
     parts += [
-        f'<text x="0" y="{TOP + weekday * STEP + CELL - 2}" {text}>{name}</text>'
+        f'<text x="{PAD}" y="{TOP + weekday * STEP + CELL - 2}" {text}>{name}</text>'
         for weekday, name in WEEKDAY_LABELS.items()
     ]
     parts += [
@@ -134,14 +142,13 @@ def render(calendar: dict, theme: dict) -> str:
         for day in week["contributionDays"]
     ]
 
-    legend_y = TOP + grid_height + 12
-    legend_x = width - len(LEVELS) * STEP - 28
+    legend_x = width - PAD - len(LEVELS) * STEP - 28
     parts.append(f'<text x="{legend_x - 6}" y="{legend_y + CELL - 2}" text-anchor="end" {text}>Less</text>')
     parts += [
         cell(legend_x + level * STEP, legend_y, fill, theme["border"])
         for level, fill in enumerate(theme["cells"])
     ]
-    parts.append(f'<text x="{width}" y="{legend_y + CELL - 2}" text-anchor="end" {text}>More</text>')
+    parts.append(f'<text x="{width - PAD}" y="{legend_y + CELL - 2}" text-anchor="end" {text}>More</text>')
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
