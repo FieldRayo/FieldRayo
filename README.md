@@ -1,4 +1,4 @@
-<h1 align="center">Jesús Emir Ayala Rayo</h1>
+<h1 align="center">Jesus Emir Ayala Rayo</h1>
 
 <p align="center">
   <b>Software Developer · Systems &amp; AI Infrastructure</b><br>
