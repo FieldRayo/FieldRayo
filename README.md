@@ -10,6 +10,8 @@
   <a href="mailto:jesus.emir007@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
   <a href="https://www.codewars.com/users/FIELDARAK"><img src="https://img.shields.io/badge/Codewars-B1361E?style=flat-square&logo=codewars&logoColor=white" alt="Codewars"></a>
   <a href="https://www.hackerrank.com/jesus_emir007"><img src="https://img.shields.io/badge/HackerRank-2EC866?style=flat-square&logo=hackerrank&logoColor=white" alt="HackerRank"></a>
+  <a href="https://leetcode.com/u/FieldRayo/"><img src="https://img.shields.io/badge/LeetCode-FFA116?style=flat-square&logo=leetcode&logoColor=black" alt="LeetCode"></a>
+  <a href="https://checkmygit.com/FieldRayo"><img src="https://img.shields.io/badge/Portfolio-CheckMyGit-2EA043?style=flat-square&logo=github&logoColor=white" alt="CheckMyGit portfolio"></a>
 </p>
 
 ---
@@ -41,6 +43,14 @@
 | [**AyalaCraft**](https://github.com/FieldRayo/AyalaCraft) | Voxel game with its own engine written from scratch: renderer, scene system and GLSL shaders, with Dear ImGui tooling. | C++ · OpenGL · GLFW |
 | [**NeuronalNetwork**](https://github.com/FieldRayo/NeuronalNetwork) | Perceptron, single-layer and multilayer neural networks implemented from scratch to learn the fundamentals. | Python |
 
+### Achievements
+
+- 🏅 **Mexican Olympiad in Informatics (OMI)**: competitor; invited to the national training camp of the 2026 selection process.
+- 🌎 **ICPC Gran Premio de México 2025**: member of team *Jalisco Dos* (OMI Jalisco).
+- 🤖 **Samsung Innovation Campus 2026**: selected for the Artificial Intelligence track.
+- 💻 **TCS CodeVita Season 12**: competed in Round 1.
+- 🎟️ **SOLACYT scholarship** for Talent Land 2025.
+
 ### GitHub stats
 
 <p>
@@ -51,6 +61,17 @@
 <p>
   <img src="https://streak-stats.demolab.com?user=FieldRayo&hide_border=true&theme=github-dark-blue" alt="GitHub streak">
 </p>
+
+### Contributions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FieldRayo/FieldRayo/output/github-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/FieldRayo/FieldRayo/output/github-snake.svg" alt="Contribution graph">
+</picture>
+
+### LeetCode
+
+<a href="https://leetcode.com/u/FieldRayo/"><img src="https://leetcard.jacoblin.cool/FieldRayo?theme=dark&font=Inter&ext=heatmap" alt="LeetCode stats"></a>
 
 ---
 
