@@ -48,11 +48,20 @@ Software Development Technologist from **CETI Colomos**, focused on systems prog
 
 ## Tech stack
 
-| | |
-| --- | --- |
-| **Languages** | <img src="https://skillicons.dev/icons?i=cpp,rust,py,java,bash&theme=dark" alt="C++, Rust, Python, Java, Bash" height="36"> |
-| **Frameworks &amp; data** | <img src="https://skillicons.dev/icons?i=pytorch,fastapi,tauri,postgres,sqlite&theme=dark" alt="PyTorch, FastAPI, Tauri, PostgreSQL, SQLite" height="36"> |
-| **Tools &amp; platforms** | <img src="https://skillicons.dev/icons?i=linux,arch,git,cmake,docker,neovim&theme=dark" alt="Linux, Arch Linux, Git, CMake, Docker, Neovim" height="36"> |
+<table>
+  <tr>
+    <td><b>Languages</b></td>
+    <td><img src="https://skillicons.dev/icons?i=cpp,rust,py,java,bash&theme=dark" alt="C++, Rust, Python, Java, Bash" height="36"></td>
+  </tr>
+  <tr>
+    <td><b>Frameworks &amp; data</b></td>
+    <td><img src="https://skillicons.dev/icons?i=pytorch,fastapi,tauri,postgres,sqlite&theme=dark" alt="PyTorch, FastAPI, Tauri, PostgreSQL, SQLite" height="36"></td>
+  </tr>
+  <tr>
+    <td><b>Tools &amp; platforms</b></td>
+    <td><img src="https://skillicons.dev/icons?i=linux,arch,git,cmake,docker,neovim&theme=dark" alt="Linux, Arch Linux, Git, CMake, Docker, Neovim" height="36"></td>
+  </tr>
+</table>
 
 ## GitHub activity
 
@@ -64,10 +73,6 @@ Software Development Technologist from **CETI Colomos**, focused on systems prog
 <p align="center">
   <img height="165" src="profile-summary-card-output/github_dark/3-stats.svg" alt="GitHub stats">
   <img height="165" src="profile-summary-card-output/github_dark/2-most-commit-language.svg" alt="Most commit language">
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=FieldRayo&hide_border=true&theme=github-dark-blue" alt="GitHub streak">
 </p>
 
 ## Competitive programming
