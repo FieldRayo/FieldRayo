@@ -7,19 +7,7 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
-from art import palette, rect, svg, text
-
-INTRO = '''<style>
-@media (prefers-reduced-motion:no-preference){
-.reveal{animation:build .6s ease-in-out 1 backwards}
-@keyframes build{from{opacity:0} to{opacity:1}}
-}
-</style>'''
-
-
-def reveal(body, delay):
-    return f'<g class="reveal" style="animation-delay:{delay:.2f}s">{body}</g>'
-
+from art import palette, rect, reveal, svg, text
 
 # Left offset, outer contour, counter. Coordinates are in portrait pixels.
 GLYPHS = (
@@ -94,7 +82,7 @@ def hero(image, dark):
     caption = (text(340, 224, 'Systems & AI Infrastructure Developer', 21, fg, True)
                + rect(341, 247, 8, 8, red) + text(362, 257, 'Guadalajara, México', 18, muted))
     body = rect(0, 0, 900, 300, bg) + portrait(image, dark) + wordmark(dark)
-    return svg(900, 300, INTRO + body + caption, 'Jesus Emir Ayala Rayo · Systems & AI Infrastructure')
+    return svg(900, 300, body + reveal(caption, 1.7), 'Jesus Emir Ayala Rayo · Systems & AI Infrastructure')
 
 
 if __name__ == '__main__':

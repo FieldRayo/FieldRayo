@@ -2,5 +2,9 @@
 <title>TechStore-ecommerce</title>
 <style>svg{background:#ffffff}
 text{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+@media (prefers-reduced-motion:no-preference){
+.intro{animation:enter .6s ease-out 1 backwards}
+@keyframes enter{from{opacity:0} to{opacity:1}}
+}
 </style>
-<rect x="12" y="1" width="418" height="1" fill="#d1d9e0"/><path d="M18 16h13v16H18q-3 0-3-3V19q0-3 3-3ZM15 29q0-3 3-3h13" stroke="#536171" fill="none" stroke-width="1.6"/><text x="42" y="30" fill="#c2182b" font-weight="700" font-size="19" text-anchor="start">TechStore-ecommerce</text><text x="428" y="29" fill="#536171" font-weight="400" font-size="13" text-anchor="end">public</text><text x="15" y="64" fill="#171d24" font-weight="400" font-size="16" text-anchor="start">A PC parts store backend with ports and</text><text x="15" y="87" fill="#171d24" font-weight="400" font-size="16" text-anchor="start">adapters around a pure domain model.</text><rect x="16" y="112" width="9" height="9" fill="#c2182b"/><text x="35" y="122" fill="#536171" font-weight="700" font-size="15" text-anchor="start">Python   FastAPI</text></svg>
+<rect x="12" y="1" width="418" height="1" fill="#d1d9e0"/><g class="intro" style="animation-delay:0.25s"><path d="M18 16h13v16H18q-3 0-3-3V19q0-3 3-3ZM15 29q0-3 3-3h13" stroke="#536171" fill="none" stroke-width="1.6"/><text x="42" y="30" fill="#c2182b" font-weight="700" font-size="19" text-anchor="start">TechStore-ecommerce</text><text x="428" y="29" fill="#536171" font-weight="400" font-size="13" text-anchor="end">public</text></g><g class="intro" style="animation-delay:0.50s"><text x="15" y="64" fill="#171d24" font-weight="400" font-size="16" text-anchor="start">A PC parts store backend with ports and</text><text x="15" y="87" fill="#171d24" font-weight="400" font-size="16" text-anchor="start">adapters around a pure domain model.</text></g><g class="intro" style="animation-delay:0.75s"><rect x="16" y="112" width="9" height="9" fill="#c2182b"/><text x="35" y="122" fill="#536171" font-weight="700" font-size="15" text-anchor="start">Python   FastAPI</text></g></svg>

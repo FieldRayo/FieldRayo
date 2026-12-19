@@ -8,7 +8,7 @@ Gradient IDs are namespaced; Rust inherits the theme's foreground color.
 import json
 from pathlib import Path
 
-from art import heading, palette, svg, text
+from art import heading, palette, reveal, svg, text
 
 
 ICONS = json.loads(Path(__file__).with_name('stack-icons.json').read_text(encoding='utf-8'))
@@ -46,5 +46,5 @@ def stack(dark: bool, columns=8) -> str:
         logo = (f'<g color="{fg}" transform="translate({x - size // 2} {y}) '
                 f'scale({size / 128})">{icon}</g>')
         label = text(x, y + size + 24, name, 15, fg, anchor='middle')
-        parts.append(logo + label)
+        parts.append(reveal(logo + label, index * .09))
     return svg(20 + columns*110, 48 + 96*(len(ICONS)//columns), '\n'.join(parts), 'Tech stack: ' + ', '.join(ICONS))

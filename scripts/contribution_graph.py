@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import date
 from math import log1p
 
-from art import heading, palette, rect, svg, text
+from art import heading, palette, rect, reveal, svg, text
 
 LANGUAGES = '''
   edges { size node { name } }
@@ -115,8 +115,9 @@ def _stats(data, dark):
         for row in range(blocks):
             bar = rect(x-26, 171-row*12, 52, 10, red)
             shade = .54 + .46 * (row+1) / blocks
-            parts.append(f'<g opacity="{shade:.2f}">{bar}</g>')
-        parts.append(text(x, 174-blocks*12, f'{count:,}', 16, fg, True, 'middle'))
+            parts.append(reveal(f'<g opacity="{shade:.2f}">{bar}</g>', i*.1 + row*.1))
+        value = text(x, 174-blocks*12, f'{count:,}', 16, fg, True, 'middle')
+        parts.append(reveal(value, i*.1 + blocks*.1))
         parts.append(text(x, 199, label, 15, fg, anchor='middle'))
     for x, width, scope in ((12, 248, 'last year'), (272, 156, 'public · no forks')):
         parts.append(rect(x, 207, width, 1, line))
@@ -153,7 +154,7 @@ def _languages(languages, dark):
         fills = [color for color, count in zip(colors, tiles) for _ in range(count)]
     for i, color in enumerate(fills):
         row, col = divmod(i, 10)
-        parts.append(rect(12+col*17, 52+row*17, 14, 14, color))
+        parts.append(reveal(rect(12+col*17, 52+row*17, 14, 14, color), i*.015))
     for i, ((name, size), color) in enumerate(zip(ranked, colors)):
         y = 141 + round(29 * (i - (len(ranked)-1)/2))
         share = size / total
@@ -161,7 +162,7 @@ def _languages(languages, dark):
         label = name if len(name) <= 16 else name[:15] + '…'
         key = (rect(204, y-11, 11, 11, color) + text(226, y, label, 15, fg)
                + text(428, y, percentage, 15, muted, anchor='end'))
-        parts.append(key)
+        parts.append(reveal(key, i*.18))
     return svg(440, 235, ''.join(parts), 'Languages by bytes in public, non-fork repositories')
 
 
@@ -201,11 +202,11 @@ def _streak(calendar, dark):
             parts.append(text(x, 54, MONTHS[when.month-1], 13, muted))
         color = colors[LEVELS.index(day['contributionLevel'])]
         title = f"<title>{when}: {day['contributionCount']:,}</title>"
-        parts.append('<g>' + title + rect(x, y, 11, 11, color) + '</g>')
+        parts.append(reveal(title + rect(x, y, 11, 11, color), week*.028))
         if index in best:
             highlights.append(rect(x, y, 11, 11, 'none'))
     if highlights:
-        parts.append(f'<g stroke="{fg}">' + ''.join(highlights) + '</g>')
+        parts.append(reveal(f'<g stroke="{fg}">' + ''.join(highlights) + '</g>', 1.5))
     total = calendar['totalContributions']
     summaries = ((f'{total:,}', 'contributions'),
                  (f"{current} day{'s' if current != 1 else ''}", 'current streak'),
@@ -214,7 +215,7 @@ def _streak(calendar, dark):
         y = 42 + i*52
         metric = (text(759, y, value, 22, red if i == 0 else fg, True)
                   + text(759, y+18, label, 13, muted))
-        parts.append(metric)
+        parts.append(reveal(metric, 1 + i*.25))
     return svg(900, 180, ''.join(parts), 'Last year of contributions · best streak outlined')
 
 

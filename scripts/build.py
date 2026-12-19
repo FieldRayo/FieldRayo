@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 
 from cards import AWARDS, HISTORY, PROJECTS, compact_timeline, footer, project, projects, timeline
-from art import palette, rect, svg, text
+from art import palette, rect, reveal, svg, text
 from contribution_graph import fetch, render
 
 USER = 'FieldRayo'
@@ -20,7 +20,7 @@ CONTACTS = {
 
 def contact(label, dark):
     _, fg, _, red, _ = palette(dark)
-    bar = ''.join(rect(45 + i*10, 41, 7, 3, red) for i in range(10))
+    bar = ''.join(reveal(rect(45 + i*10, 41, 7, 3, red), i*.08) for i in range(10))
     return svg(190, 60, text(95, 31, label + ' ↗', 20, fg, True, 'middle') + bar, label)
 
 

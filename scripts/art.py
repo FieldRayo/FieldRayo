@@ -8,11 +8,20 @@ def palette(dark):
     return '#ffffff', '#171d24', '#536171', '#c2182b', '#d1d9e0'
 
 
+def reveal(body, delay):
+    # Leave the final frame to the SVG itself, including when motion is disabled.
+    return f'<g class="intro" style="animation-delay:{.25 + delay:.2f}s">{body}</g>'
+
+
 def svg(width, height, body, title):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
 <title>{escape(title)}</title>
 <style>
 text{{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}}
+@media (prefers-reduced-motion:no-preference){{
+.intro{{animation:enter .6s ease-out 1 backwards}}
+@keyframes enter{{from{{opacity:0}} to{{opacity:1}}}}
+}}
 </style>
 {body}</svg>'''
 

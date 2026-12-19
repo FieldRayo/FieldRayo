@@ -1,5 +1,5 @@
 """Static portfolio artwork. Keep links in Markdown so each card is clickable."""
-from art import heading, palette, rect, svg, text
+from art import heading, palette, rect, reveal, svg, text
 
 HISTORY = (
     ('HEAD → main', 'Building Nous to design, validate and run AI architectures.', 'now'),
@@ -28,13 +28,13 @@ def compact_timeline(title, command, rows, dark):
     _, fg, muted, red, _ = palette(dark)
     parts = [heading(title, command, dark)]
     y = 62
-    for tag, detail, label in rows:
+    for i, (tag, detail, label) in enumerate(rows):
         row = (rect(13, y-11, 9, 9, red) + text(33, y, tag, 17, red, True)
                + text(435, y, label, 16, muted, anchor='end'))
         for line in wrap(detail, 41):
             y += 23
             row += text(33, y, line, 16, fg)
-        parts.append(row)
+        parts.append(reveal(row, i * .22))
         y += 36
     return svg(450, y-15, ''.join(parts), title)
 
@@ -49,9 +49,10 @@ def timeline(title, command, rows, dark):
             node += rect(30, y-8, 6, 6, bg)
         else:
             node += rect(32, y-32, 2, 22, red)
-        parts.append(node + text(54, y, tag, 15, red, True)
-                     + text(174, y, detail, 15, fg)
-                     + text(885, y, label, 14, muted, anchor='end'))
+        row = (node + text(54, y, tag, 15, red, True)
+               + text(174, y, detail, 15, fg)
+               + text(885, y, label, 14, muted, anchor='end'))
+        parts.append(reveal(row, i * .22))
     return svg(900, 58 + 32*len(rows), ''.join(parts), title)
 
 
@@ -62,7 +63,8 @@ def project(name, dark):
     title = icon + text(42, 30, name, 19, red, True) + text(428, 29, 'public', 13, muted, anchor='end')
     description = text(15, 64, first, 16, fg) + text(15, 87, second, 16, fg)
     stack = rect(16, 112, 9, 9, red) + text(35, 122, tools, 15, muted, True)
-    return svg(444, 149, rect(12, 1, 418, 1, line) + title + description + stack, name)
+    return svg(444, 149, rect(12, 1, 418, 1, line) + reveal(title, 0)
+               + reveal(description, .25) + reveal(stack, .5), name)
 
 
 def projects(dark):
@@ -75,13 +77,13 @@ def projects(dark):
         part = rect(x, 126, 9, 9, red) + text(x+18, 136, label, 16, fg, True)
         if i < 3:
             part += text(x+168, 136, '──→', 17, red)
-        parts.append(part)
+        parts.append(reveal(part, i * .23))
     return svg(900, 164, ''.join(parts), 'Projects · Nous')
 
 
 def footer(dark):
     _, fg, muted, red, _ = palette(dark)
     prompt = text(13, 34, '$', 18, red, True) + text(35, 34, 'git push origin main', 18, fg, True)
-    bar = ''.join(rect(14+i*13, 55, 11, 11, red) for i in range(50))
+    bar = ''.join(reveal(rect(14+i*13, 55, 11, 11, red), i*.03) for i in range(50))
     status = text(885, 66, 'Everything up-to-date', 16, muted, anchor='end')
-    return svg(900, 91, prompt + bar + status, 'git push origin main')
+    return svg(900, 91, prompt + bar + reveal(status, 1.5), 'git push origin main')
