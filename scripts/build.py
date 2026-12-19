@@ -41,7 +41,7 @@ def contact(label, dark):
     logo = f'<g transform="translate(71 10) scale(2)">{icon}</g>'
     name = text(95, 91, label + ' ↗', 20, fg, True, 'middle')
     bar = ''.join(reveal(rect(45 + i*10, 104, 7, 3, red), i*.08) for i in range(10))
-    return svg(190, 124, reveal(logo, 0) + name + bar, label)
+    return svg(190, 124, logo + name + bar, label)
 
 
 def artwork(dark):
@@ -58,7 +58,7 @@ def artwork(dark):
             ('Nous', 'Design, validate and run AI architectures. Tauri, Python, Rust and C++20 / LibTorch.', 'in development'),
         ), dark),
         **{name: project(name, dark) for name in PROJECTS},
-        **{label: contact(label, dark) for label in CONTACTS},
+        **{f'social-{label.lower()}': contact(label, dark) for label in CONTACTS},
     }
 
 
@@ -75,7 +75,7 @@ def picture(name, alt, width='100%', link=None):
 def readme():
     cards = [picture(name, f'{name}: {first} {second} {tools}', 382, f'https://github.com/{USER}/{name}')
              for name, (first, second, tools) in PROJECTS.items()]
-    links = [picture(name, name, 126, url) for name, url in CONTACTS.items()]
+    links = [picture(f'social-{name.lower()}', name, 126, url) for name, url in CONTACTS.items()]
     sections = [
         picture('hero', 'Jesus Emir Ayala Rayo · Systems & AI Infrastructure Developer · Guadalajara, México'),
         picture('about', ' '.join(row[1] for row in HISTORY)),
