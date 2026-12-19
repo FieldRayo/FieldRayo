@@ -10,12 +10,13 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 from art import palette, rect, reveal, svg, text
 
 # Left offset, outer contour, counter. Coordinates are in portrait pixels.
+BOLT_OFFSET = 63
 GLYPHS = (
     (0, [(0,0),(23,0),(29,6),(29,16),(23,22),(21,22),(30,34),(20,34),
          (11,22),(8,22),(8,34),(0,34)], [(8,7),(19,7),(21,9),(21,13),(19,15),(8,15)]),
     (34, [(0,34),(10,0),(22,0),(32,34),(23,34),(21,27),(10,27),(8,34)],
      [(12,20),(16,7),(19,20)]),
-    (63, [(0,0),(10,0),(16,12),(23,0),(33,0),(20,18),(26,18),(9,38),
+    (BOLT_OFFSET, [(0,0),(10,0),(16,12),(23,0),(33,0),(20,18),(26,18),(9,38),
           (14,23),(8,23),(12,19)], None),
     (96, [(0,6),(6,0),(24,0),(30,6),(30,28),(24,34),(6,34),(0,28)],
      [(8,9),(10,7),(20,7),(22,9),(22,25),(20,27),(10,27),(8,25)]),
@@ -47,8 +48,28 @@ def portrait(image, dark):
                    for (frame, shade), path in paths.items())
 
 
+def current(rows):
+    # The overlay is invisible without motion support and after the pulse ends.
+    style = '''<style>
+@media (prefers-reduced-motion:no-preference){
+  .current{animation:discharge .54s ease-out 1}
+  @keyframes discharge{
+    0%{opacity:0;fill:#ff6926}
+    14%{opacity:1;fill:#fffdeb}
+    32%{opacity:1;fill:#ffd068}
+    65%{opacity:.65;fill:#ff5722}
+    100%{opacity:0;fill:#ff414b}
+  }
+}
+</style>'''
+    return style + ''.join(
+        f'<path class="current" opacity="0" style="animation-delay:{2.55 + row*.028:.3f}s" '
+        f'd="{"".join(cells)}"/>' for row, cells in rows.items())
+
+
 def wordmark(dark):
     paths = defaultdict(list)
+    bolt = defaultdict(list)
     rng = Random(54)
     for offset, outline, counter in GLYPHS:
         mask = Image.new('1', (40, 40))
@@ -62,7 +83,11 @@ def wordmark(dark):
             column = offset + x + round((34 - y) * .2)
             shade = rng.randrange(-9, 10)
             frame = column // 12 + shade % 4
-            paths[frame, shade].append(pixel(85 + column, 11 + y))
+            cell = pixel(85 + column, 11 + y)
+            paths[frame, shade].append(cell)
+            if offset == BOLT_OFFSET:
+                # Stagger neighboring pixels slightly to break up the leading edge.
+                bolt[y + x % 3].append(cell)
 
     # A shared vertical gradient keeps the shading continuous across all four letters.
     gradients = []
@@ -74,7 +99,7 @@ def wordmark(dark):
                          f'<stop offset="1" stop-color="rgb{bottom}"/></linearGradient>')
     letters = ''.join(reveal(f'<path fill="url(#red{shade})" d="{"".join(path)}"/>', .45 + frame * .1)
                       for (frame, shade), path in paths.items())
-    return '<defs>' + ''.join(gradients) + '</defs>' + letters
+    return '<defs>' + ''.join(gradients) + '</defs>' + letters + current(bolt)
 
 
 def hero(image, dark):
