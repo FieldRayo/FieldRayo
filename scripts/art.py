@@ -14,8 +14,8 @@ def svg(width, height, body, title):
 <style>
 text{{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}}
 @media (prefers-reduced-motion:no-preference){{
-.reveal{{animation:build 12s ease-in-out infinite both}}
-@keyframes build{{0%,100%{{opacity:0}} 5%,78%{{opacity:1}} 83%{{opacity:0}}}}
+.reveal{{animation:build .6s ease-in-out both}}
+@keyframes build{{from{{opacity:0}} to{{opacity:1}}}}
 }}
 </style>
 {body}</svg>'''

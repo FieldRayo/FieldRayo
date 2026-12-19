@@ -46,8 +46,9 @@ def picture(name, alt, width='100%', link=None):
     if name in ('about', 'achievements', 'stack', 'projects'):
         mobile = (f'<source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/dark/{name}-small.svg">'
                   f'<source media="(max-width: 700px)" srcset="assets/light/{name}-small.svg">')
+    loading = '' if name == 'hero' else ' loading="lazy"'
     image = (f'<picture>{mobile}<source media="(prefers-color-scheme: dark)" srcset="assets/dark/{name}.svg">'
-             f'<img src="assets/light/{name}.svg" alt="{escape(alt)}" width="{width}"></picture>')
+             f'<img src="assets/light/{name}.svg" alt="{escape(alt)}" width="{width}"{loading}></picture>')
     return f'<a href="{link}">{image}</a>' if link else image
 
 
