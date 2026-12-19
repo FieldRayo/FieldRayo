@@ -4,9 +4,7 @@
 text{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 @media (prefers-reduced-motion:no-preference){
 .reveal{animation:build 12s ease-in-out infinite both}
-.signal{stroke-dasharray:16 500;animation:fire 3s linear infinite}
 @keyframes build{0%,100%{opacity:0} 5%,78%{opacity:1} 83%{opacity:0}}
-@keyframes fire{from{stroke-dashoffset:16}to{stroke-dashoffset:-500}}
 }
 </style>
 <rect x="12" y="16" width="9" height="9" fill="#c2182b"/><text x="30" y="26" fill="#171d24" font-weight="700" font-size="17" text-anchor="start">projects</text><text x="129" y="26" fill="#536171" font-weight="400" font-size="14" text-anchor="start">gh repo list FieldRayo</text><g class="reveal" style="animation-delay:0.00s"><rect x="13" y="51" width="9" height="9" fill="#c2182b"/><text x="33" y="62" fill="#c2182b" font-weight="700" font-size="17" text-anchor="start">Nous</text><text x="435" y="62" fill="#536171" font-weight="400" font-size="16" text-anchor="end">in development</text><text x="33" y="85" fill="#171d24" font-weight="400" font-size="16" text-anchor="start">Design, validate and run AI</text><text x="33" y="108" fill="#171d24" font-weight="400" font-size="16" text-anchor="start">architectures. Tauri, Python, Rust and</text><text x="33" y="131" fill="#171d24" font-weight="400" font-size="16" text-anchor="start">C++20 / LibTorch.</text></g></svg>
