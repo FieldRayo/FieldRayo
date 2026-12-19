@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 
 from cards import AWARDS, HISTORY, PROJECTS, compact_timeline, footer, project, projects, timeline
-from art import palette, rect, reveal, svg, text
+from art import palette, rect, svg, text
 from contribution_graph import fetch, render
 
 USER = 'FieldRayo'
@@ -20,7 +20,7 @@ CONTACTS = {
 
 def contact(label, dark):
     _, fg, _, red, _ = palette(dark)
-    bar = ''.join(reveal(rect(45 + i*10, 41, 7, 3, red), i*.1) for i in range(10))
+    bar = ''.join(rect(45 + i*10, 41, 7, 3, red) for i in range(10))
     return svg(190, 60, text(95, 31, label + ' ↗', 20, fg, True, 'middle') + bar, label)
 
 
@@ -46,9 +46,8 @@ def picture(name, alt, width='100%', link=None):
     if name in ('about', 'achievements', 'stack', 'projects'):
         mobile = (f'<source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/dark/{name}-small.svg">'
                   f'<source media="(max-width: 700px)" srcset="assets/light/{name}-small.svg">')
-    loading = '' if name == 'hero' else ' loading="lazy"'
     image = (f'<picture>{mobile}<source media="(prefers-color-scheme: dark)" srcset="assets/dark/{name}.svg">'
-             f'<img src="assets/light/{name}.svg" alt="{escape(alt)}" width="{width}"{loading}></picture>')
+             f'<img src="assets/light/{name}.svg" alt="{escape(alt)}" width="{width}"></picture>')
     return f'<a href="{link}">{image}</a>' if link else image
 
 

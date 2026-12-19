@@ -13,10 +13,6 @@ def svg(width, height, body, title):
 <title>{escape(title)}</title>
 <style>
 text{{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}}
-@media (prefers-reduced-motion:no-preference){{
-.reveal{{animation:build .6s ease-in-out both}}
-@keyframes build{{from{{opacity:0}} to{{opacity:1}}}}
-}}
 </style>
 {body}</svg>'''
 
@@ -29,10 +25,6 @@ def text(x, y, value, size, color, bold=False, anchor='start'):
 
 def rect(x, y, w, h, color):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}"/>'
-
-
-def reveal(body, delay):
-    return f'<g class="reveal" style="animation-delay:{delay:.2f}s">{body}</g>'
 
 
 def heading(title, command, dark):
