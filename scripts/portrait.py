@@ -116,4 +116,4 @@ if __name__ == '__main__':
     for theme in ('dark', 'light'):
         directory = Path('assets') / theme
         directory.mkdir(parents=True, exist_ok=True)
-        (directory / 'hero.svg').write_text(hero(pixels, theme == 'dark'), encoding='utf-8')
+        (directory / 'rayo-pulse.svg').write_text(hero(pixels, theme == 'dark'), encoding='utf-8')

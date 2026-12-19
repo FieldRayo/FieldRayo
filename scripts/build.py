@@ -77,7 +77,7 @@ def readme():
              for name, (first, second, tools) in PROJECTS.items()]
     links = [picture(f'social-{name.lower()}', name, 126, url) for name, url in CONTACTS.items()]
     sections = [
-        picture('hero', 'Jesus Emir Ayala Rayo · Systems & AI Infrastructure Developer · Guadalajara, México'),
+        picture('rayo-pulse', 'Jesus Emir Ayala Rayo · Systems & AI Infrastructure Developer · Guadalajara, México'),
         picture('about', ' '.join(row[1] for row in HISTORY)),
         picture('achievements', '; '.join(f'{award}: {event} ({level})' for award, event, level in AWARDS)),
         picture('stack', 'C++, Rust, Python, Java, Bash, PyTorch, FastAPI, Tauri, PostgreSQL, SQLite, Linux, Arch, Git, CMake, Docker, Neovim'),
