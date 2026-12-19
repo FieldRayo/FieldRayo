@@ -49,21 +49,25 @@ def portrait(image, dark):
 
 
 def current(rows):
-    # The overlay is invisible without motion support and after the pulse ends.
-    style = '''<style>
-@media (prefers-reduced-motion:no-preference){
-  .current{animation:discharge .54s ease-out 1}
-  @keyframes discharge{
-    0%{opacity:0;fill:#ff6926}
-    14%{opacity:1;fill:#fffdeb}
-    32%{opacity:1;fill:#ffd068}
-    65%{opacity:.65;fill:#ff5722}
-    100%{opacity:0;fill:#ff414b}
-  }
-}
+    # Start the next pass 2.5 seconds after the last row has faded.
+    travel_step = .028
+    fade = .54
+    period = max(rows) * travel_step + fade + 2.5
+    progress = 100 * fade / period
+    style = f'''<style>
+@media (prefers-reduced-motion:no-preference){{
+  .current{{animation:discharge {period:.3f}s ease-out infinite}}
+  @keyframes discharge{{
+    0%{{opacity:0;fill:#ff6926}}
+    {progress*.14:.6f}%{{opacity:1;fill:#fffdeb}}
+    {progress*.32:.6f}%{{opacity:1;fill:#ffd068}}
+    {progress*.65:.6f}%{{opacity:.65;fill:#ff5722}}
+    {progress:.6f}%,100%{{opacity:0;fill:#ff414b}}
+  }}
+}}
 </style>'''
     return style + ''.join(
-        f'<path class="current" opacity="0" style="animation-delay:{2.55 + row*.028:.3f}s" '
+        f'<path class="current" opacity="0" style="animation-delay:{2.55 + row*travel_step:.3f}s" '
         f'd="{"".join(cells)}"/>' for row, cells in rows.items())
 
 
@@ -116,4 +120,4 @@ if __name__ == '__main__':
     for theme in ('dark', 'light'):
         directory = Path('assets') / theme
         directory.mkdir(parents=True, exist_ok=True)
-        (directory / 'rayo-pulse.svg').write_text(hero(pixels, theme == 'dark'), encoding='utf-8')
+        (directory / 'rayo-current.svg').write_text(hero(pixels, theme == 'dark'), encoding='utf-8')
